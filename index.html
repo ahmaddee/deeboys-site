@@ -5,70 +5,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DeeBoys</title>
 <meta name="description" content="DeeBoys LLC is a tech factory run by a human + agentic team.">
+<meta name="theme-color" content="#0f4c9c">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://deeboys.com/">
+<meta property="og:title" content="DeeBoys: we build shit.">
+<meta property="og:description" content="A tech factory run by a human + agentic team. We build our own shit, we build shit for others, and sometimes we just build shit for fun.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230f4c9c'/%3E%3Cpath d='M0 16h64M0 32h64M0 48h64M16 0v64M32 0v64M48 0v64' stroke='%23ffffff' stroke-opacity='.25' stroke-width='1'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='38' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
 <style>
-  :root { --bg: #ffffff; --fg: #111111; --muted: #6b6b6b; --line: #111111; --field: #cfcfcf; }
+  :root { --blue: #0f4c9c; --ink: #ffffff; --soft: rgba(255,255,255,.72); --line: rgba(255,255,255,.55); }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { background: var(--bg); color: var(--fg); font: 17px/1.55 "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; }
-  header { padding: 22px max(20px, 4vw); font-weight: 700; font-size: 20px; letter-spacing: 0.01em; }
-  main { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); padding: 8px max(20px, 4vw) 64px; max-width: 1400px; margin: 0 auto; align-items: start; }
-  .photo { min-width: 0; }
-  .photo img { display: block; width: 100%; height: auto; max-height: 82vh; object-fit: cover; }
-  .photo small { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
-  .photo small a { color: inherit; }
-  .text { min-width: 0; max-width: 60ch; }
-  h1 { font-size: clamp(44px, 6.5vw, 92px); line-height: 1.0; margin: 0 0 24px; letter-spacing: -0.02em; text-wrap: balance; }
+  body { color: var(--ink); font: 17px/1.55 "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; }
+  html {
+    min-height: 100%;
+    background-color: var(--blue);
+    /* blueprint: major grid every 100px, minor every 20px, soft vignette underneath */
+    background-image:
+      linear-gradient(rgba(255,255,255,.22) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.22) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% 40%, #1a5fb8 0%, var(--blue) 55%, #0a3570 100%);
+    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px, 100% 100%;
+    background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px, 0 0;
+  }
+  header { padding: 22px max(20px, 4vw); font-weight: 700; font-size: 20px; letter-spacing: .01em; }
+  main { max-width: 640px; margin: 0 auto; padding: 6vh max(20px, 4vw) 72px; }
+  h1 { font-size: clamp(48px, 9vw, 96px); line-height: 1; margin: 0 0 26px; letter-spacing: -.02em; }
   p { margin: 0 0 16px; }
   ul { margin: 0 0 22px; padding-left: 20px; }
   li { margin: 4px 0; }
-  a { color: var(--fg); text-underline-offset: 3px; }
+  a { color: var(--ink); text-underline-offset: 3px; }
   form { margin-top: 26px; display: grid; gap: 14px; }
-  label { display: grid; gap: 6px; font-size: 14px; }
-  input, textarea { font: inherit; color: inherit; background: transparent; border: 1px solid var(--field); border-radius: 0; padding: 11px 12px; width: 100%; }
-  input:focus, textarea:focus { outline: 2px solid var(--line); outline-offset: 1px; border-color: var(--line); }
+  label { display: grid; gap: 6px; font-size: 14px; color: var(--soft); }
+  input, textarea {
+    font: inherit; color: var(--ink); background: rgba(5,25,60,.35);
+    border: 1px solid var(--line); border-radius: 0; padding: 11px 12px; width: 100%;
+  }
+  input:focus, textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
   textarea { min-height: 130px; resize: vertical; }
-  button { justify-self: start; font: inherit; font-weight: 600; background: transparent; color: var(--fg); border: 2px solid var(--line); padding: 11px 34px; cursor: pointer; }
-  button:hover, button:focus-visible { background: var(--fg); color: var(--bg); }
-  button[disabled] { opacity: 0.5; cursor: default; }
+  button {
+    justify-self: start; font: inherit; font-weight: 600; background: transparent; color: var(--ink);
+    border: 2px solid var(--ink); padding: 11px 34px; cursor: pointer;
+  }
+  button:hover, button:focus-visible { background: var(--ink); color: var(--blue); }
+  button[disabled] { opacity: .5; cursor: default; }
   .note { font-size: 15px; min-height: 1.5em; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   iframe[name="sink"] { display: none; }
-  @media (max-width: 820px) { main { grid-template-columns: 1fr; } .photo img { max-height: 46vh; } }
 </style>
 </head>
 <body>
 <header>DeeBoys</header>
 <main>
-  <div class="photo">
-    <img src="tools.jpg" alt="A wall of hand and power tools on a pegboard above a workbench" width="1600" height="1067">
-    <small>Photo: <a href="https://unsplash.com/photos/lDwKKjlHL2Y" target="_blank" rel="noopener">Anton Savinov on Unsplash</a></small>
-  </div>
-  <div class="text">
-    <h1>We build shit.</h1>
-    <p>DeeBoys LLC is a tech factory run by a human + agentic team. We build our own shit, we build shit for others, and sometimes we just build shit for fun.</p>
-    <p>Some of what we're building right now:</p>
-    <ul>
-      <li><a href="https://frankthefix.com" target="_blank" rel="noopener">Frank the Fix</a></li>
-      <li><a href="https://github.com/ahmaddee/che-hass-addons" target="_blank" rel="noopener">che</a>: Claude inside Home Assistant (open source)</li>
-    </ul>
-    <p>Need to reach out? Fill out this short form and we'll get in touch.</p>
+  <h1>We build shit.</h1>
+  <p>DeeBoys LLC is a tech factory run by a human + agentic team. We build our own shit, we build shit for others, and sometimes we just build shit for fun.</p>
+  <p>Some of what we're building right now:</p>
+  <ul>
+    <li><a href="https://frankthefix.com" target="_blank" rel="noopener">Frank the Fix</a></li>
+    <li><a href="https://github.com/ahmaddee/che-hass-addons" target="_blank" rel="noopener">che</a>: Claude inside Home Assistant (open source)</li>
+  </ul>
+  <p>Need to reach out? Fill out this short form and we'll get in touch.</p>
 
-    <form id="contact" action="https://docs.google.com/forms/d/e/1FAIpQLSeHasN7qMvctg6X-hc7mSHIExLRvf8SdKxN0i_YTYLu0BI4QA/formResponse" method="post" target="sink">
-      <label>Full Name
-        <input type="text" name="entry.1646402086" autocomplete="name" required maxlength="120">
-      </label>
-      <label>Email
-        <input type="email" name="entry.948514948" autocomplete="email" required maxlength="200">
-      </label>
-      <label>Message
-        <textarea name="entry.2063975185" required maxlength="4000"></textarea>
-      </label>
-      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
-      <button type="submit" id="send">Send</button>
-      <div class="note" id="note" role="status"></div>
-    </form>
-    <iframe name="sink" title="form target"></iframe>
-  </div>
+  <form id="contact" action="https://docs.google.com/forms/d/e/1FAIpQLSeHasN7qMvctg6X-hc7mSHIExLRvf8SdKxN0i_YTYLu0BI4QA/formResponse" method="post" target="sink">
+    <label>Full Name
+      <input type="text" name="entry.1646402086" autocomplete="name" required maxlength="120">
+    </label>
+    <label>Email
+      <input type="email" name="entry.948514948" autocomplete="email" required maxlength="200">
+    </label>
+    <label>Message
+      <textarea name="entry.2063975185" required maxlength="4000"></textarea>
+    </label>
+    <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+    <button type="submit" id="send">Send</button>
+    <div class="note" id="note" role="status"></div>
+  </form>
+  <iframe name="sink" title="form target"></iframe>
 </main>
 <script>
 (function () {
@@ -76,13 +89,14 @@
   var sink = document.querySelector('iframe[name="sink"]'), sent = false;
   form.addEventListener('submit', function (e) {
     if (document.getElementById('website').value) { e.preventDefault(); return; }
+    if (navigator.onLine === false) { e.preventDefault(); note.textContent = "You look offline. Nothing was sent; try again once you're back."; return; }
     sent = true; send.disabled = true; note.textContent = 'Sending...';
-    setTimeout(function () { if (sent) done(); }, 4000);
+    setTimeout(function () { if (sent) done(); }, 6000);
   });
   function done() {
     if (!sent) return; sent = false;
     form.reset(); send.disabled = false;
-    note.textContent = "Thanks. We got it and we'll get in touch.";
+    note.textContent = "Sent. If you don't hear back in a couple of days, give it another go.";
   }
   sink.addEventListener('load', done);
 })();
